@@ -117,4 +117,15 @@ Object.keys(funcs).forEach(key => {
 Now you can add more functions in the **/functions** directory and never need to edit **index.ts** for the added functions to be discovered and converted to Firebase cloud functions.
 
 ## Firefuncs decorators
+
 - [onRequest](https://github.com/Chieze-Franklin/firefuncs/wiki/onRequest)
+
+- [onFirestoreCreate, onFirestoreDelete, onFirestoreUpdate, onFirestoreWrite](https://github.com/Chieze-Franklin/firefuncs/wiki/onFirestoreCreate,-onFirestoreDelete,-onFirestoreUpdate,-onFirestoreWrite)
+
+- [onDatabaseCreate, onDatabaseDelete, onDatabaseUpdate, onDatabaseWrite](https://github.com/Chieze-Franklin/firefuncs/wiki/onDatabaseCreate,-onDatabaseDelete,-onDatabaseUpdate,-onDatabaseWrite)
+
+- [onSchedule](https://github.com/Chieze-Franklin/firefuncs/wiki/onSchedule)
+
+- [onCall](https://github.com/Chieze-Franklin/firefuncs/wiki/onCall)
+
+- [onAuthUserCreate, onAuthUserDelete](https://github.com/Chieze-Franklin/firefuncs/wiki/onAuthUserCreate,-onAuthUserDelete)
