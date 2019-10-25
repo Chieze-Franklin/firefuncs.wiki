@@ -118,3 +118,5 @@ Now you can add more functions in the **/functions** directory and never need to
 
 ## Firefuncs decorators
 - [onRequest](https://github.com/Chieze-Franklin/firefuncs/wiki/onRequest)
+
+### [onDatabaseCreate, onDatabaseDelete, onDatabaseUpdate, onDatabaseWrite](https://github.com/Chieze-Franklin/firefuncs/wiki/onDatabaseCreate,-onDatabaseDelete,-onDatabaseUpdate,-onDatabaseWrite)
