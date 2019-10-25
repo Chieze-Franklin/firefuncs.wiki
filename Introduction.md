@@ -115,3 +115,6 @@ Object.keys(funcs).forEach(key => {
 ```
 
 Now you can add more functions in the **/functions** directory and never need to edit **index.ts** for the added functions to be discovered and converted to Firebase cloud functions.
+
+## Firefuncs decorators
+- [onRequest](https://github.com/Chieze-Franklin/firefuncs/wiki/onRequest)
