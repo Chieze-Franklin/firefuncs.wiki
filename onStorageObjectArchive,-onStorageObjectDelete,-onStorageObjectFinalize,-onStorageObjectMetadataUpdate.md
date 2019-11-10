@@ -22,32 +22,12 @@ This is an optional list of [regions](https://firebase.google.com/docs/functions
 
 #### example
 ```ts
-import * as admin from 'firebase-admin';
-import * as functions from 'firebase-functions';
 import { onStorageObjectArchive, onStorageObjectDelete, onStorageObjectFinalize, onStorageObjectMetadataUpdate } from 'firefuncs';
 
-admin.initializeApp(functions.config().firebase);
-
-export class FirestoreFunctions {
-    @onDatabaseCreate('/messages/{pushId}/original')
-    public async makeUppercase(snapshot, context) {
-        const original = snapshot.val();
-        console.log('Uppercasing', context.params.pushId, original);
-        const uppercase = original.toUpperCase();
-        return snapshot.ref.parent.child('uppercase').set(uppercase);
-    }
-    @onDatabaseWrite('/messages/{pushId}/original')
-    public async makeUppercase2(change, context) {
-        if (change.before.exists()) {
-            return null;
-        }
-        // Exit when the data is deleted.
-        if (!change.after.exists()) {
-            return null;
-        }
-        const original = change.after.val();
-        const uppercase = original.toUpperCase();
-        return change.after.ref.parent.child('uppercase').set(uppercase);
+export class StorageFunctions {
+    @onStorageObjectFinalize()
+    public async makeUppercase(object) {
+        console.log(`Object upload at filepath ${object.name}`);
     }
 }
 ```
