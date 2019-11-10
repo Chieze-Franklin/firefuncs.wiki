@@ -1,8 +1,8 @@
 ```ts
 onStorageObjectArchive(options?: StorageOptions, ...regions: Region[])
-onDatabaseDelete(options?: StorageOptions, ...regions: Region[])
-onDatabaseUpdate(options?: StorageOptions, ...regions: Region[])
-onDatabaseWrite(options?: StorageOptions, ...regions: Region[])
+onStorageObjectDelete(options?: StorageOptions, ...regions: Region[])
+onStorageObjectFinalize(options?: StorageOptions, ...regions: Region[])
+onStorageObjectMetadataUpdate(options?: StorageOptions, ...regions: Region[])
 ```
 
 These decorators specify that a function should [handle uploading, updating, or deleting of files and folders in Cloud Storage.](https://firebase.google.com/docs/functions/gcp-storage-events).
@@ -22,7 +22,7 @@ This is an optional list of [regions](https://firebase.google.com/docs/functions
 
 #### example
 ```ts
-import { onStorageObjectArchive, onDatabaseDelete, onDatabaseUpdate, onDatabaseWrite } from 'firefuncs';
+import { onStorageObjectArchive, onStorageObjectDelete, onStorageObjectFinalize, onStorageObjectMetadataUpdate } from 'firefuncs';
 
 export class FirestoreFunctions {
     @onDatabaseCreate('/messages/{pushId}/original')
