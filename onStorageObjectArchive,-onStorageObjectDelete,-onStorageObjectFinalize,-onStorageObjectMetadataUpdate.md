@@ -26,7 +26,7 @@ import { onStorageObjectArchive, onStorageObjectDelete, onStorageObjectFinalize,
 
 export class StorageFunctions {
     @onStorageObjectFinalize()
-    public async makeUppercase(object) {
+    public async logUploadedObjects(object) {
         console.log(`Object upload at filepath ${object.name}`);
     }
 }
