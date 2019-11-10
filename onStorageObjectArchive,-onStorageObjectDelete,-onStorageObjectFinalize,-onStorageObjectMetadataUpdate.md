@@ -22,7 +22,11 @@ This is an optional list of [regions](https://firebase.google.com/docs/functions
 
 #### example
 ```ts
+import * as admin from 'firebase-admin';
+import * as functions from 'firebase-functions';
 import { onStorageObjectArchive, onStorageObjectDelete, onStorageObjectFinalize, onStorageObjectMetadataUpdate } from 'firefuncs';
+
+admin.initializeApp(functions.config().firebase);
 
 export class FirestoreFunctions {
     @onDatabaseCreate('/messages/{pushId}/original')
