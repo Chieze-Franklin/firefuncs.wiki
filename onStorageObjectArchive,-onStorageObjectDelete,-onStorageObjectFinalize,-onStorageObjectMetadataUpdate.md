@@ -1,58 +1,52 @@
 ```ts
-onStorageObjectArchive(path: string, ...regions: Region[])
-onFirestoreDelete(path: string, ...regions: Region[])
-onFirestoreUpdate(path: string, ...regions: Region[])
-onFirestoreWrite(path: string, ...regions: Region[])
+onStorageObjectArchive(path: string, options?: DatabaseOptions, ...regions: Region[])
+onDatabaseDelete(path: string, options?: DatabaseOptions, ...regions: Region[])
+onDatabaseUpdate(path: string, options?: DatabaseOptions, ...regions: Region[])
+onDatabaseWrite(path: string, options?: DatabaseOptions, ...regions: Region[])
 ```
 
-These decorators specify that a function should [handle events in Cloud Firestore](https://firebase.google.com/docs/functions/firestore-events).
+These decorators specify that a function should [handle events in Firebase Realtime Database](https://firebase.google.com/docs/functions/database-events).
 
 #### parameters
 - **path**  
 This is a `string` parameter that represents the path to the document that is being listened to.
+
+- **options**  
+This is an optional `DatabaseOptions` parameter for passing in extra data to the decorator.
+
+```ts
+class DatabaseOptions {
+    instance?: string; // the database instance
+}
+```
 
 - **regions**  
 This is an optional list of [regions](https://firebase.google.com/docs/functions/locations) where the function should be deployed to.
 
 #### example
 ```ts
-import { onFirestoreCreate, onFirestoreDelete, onFirestoreUpdate, onFirestoreWrite } from 'firefuncs';
+import { onDatabaseCreate, onDatabaseDelete, onDatabaseUpdate, onDatabaseWrite } from 'firefuncs';
 
 export class FirestoreFunctions {
-    @onFirestoreCreate('users/{userId}')
-    public async listenForWhenUserIsCreated(snapshot, context) {
-        console.log(`New data at users/${context.params.userId} is:`);
-        console.log(snapshot.data());
+    @onDatabaseCreate('/messages/{pushId}/original')
+    public async makeUppercase(snapshot, context) {
+        const original = snapshot.val();
+        console.log('Uppercasing', context.params.pushId, original);
+        const uppercase = original.toUpperCase();
+        return snapshot.ref.parent.child('uppercase').set(uppercase);
     }
-    @onFirestoreDelete('users/{userId}')
-    public async listenForWhenUserIsDeleted(snapshot, context) {
-        console.log(`Deleted data at users/${context.params.userId} is:`);
-        console.log(snapshot.data());
-    }
-    @onFirestoreUpdate('users/{userId}')
-    public async listenForWhenUserIsUpdated(change, context) {
-        console.log(`previous data at users/${context.params.userId} is:`);
-        console.log(change.before.data());
-        console.log(`New data at users/${context.params.userId} is:`);
-        console.log(change.after.data());
-    }
-    @onFirestoreWrite('users/marie')
-    public async listenForWhenUserMarieIsWritten(change, context) {
-        console.log('previous data at users/marie is:');
-        console.log(change.before.data());
-        // a write operation could be a create, update or delete
-        // check to see if the document still exists
-        console.log('New data at users/marie is:');
-        console.log(change.after.exists ? change.after.data() : undefined);
-    }
-    @onFirestoreWrite('users/{userId}')
-    public async listenForWhenUserIsWritten(change, context) {
-        console.log(`previous data at users/${context.params.userId} is:`);
-        console.log(change.before.data());
-        // a write operation could be a create, update or delete
-        // check to see if the document still exists
-        console.log(`New data at users/${context.params.userId} is:`);
-        console.log(change.after.exists ? change.after.data() : undefined);
+    @onDatabaseWrite('/messages/{pushId}/original')
+    public async makeUppercase2(change, context) {
+        if (change.before.exists()) {
+            return null;
+        }
+        // Exit when the data is deleted.
+        if (!change.after.exists()) {
+            return null;
+        }
+        const original = change.after.val();
+        const uppercase = original.toUpperCase();
+        return change.after.ref.parent.child('uppercase').set(uppercase);
     }
 }
 ```
