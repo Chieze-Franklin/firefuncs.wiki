@@ -1,22 +1,19 @@
 ```ts
-onStorageObjectArchive(path: string, options?: DatabaseOptions, ...regions: Region[])
-onDatabaseDelete(path: string, options?: DatabaseOptions, ...regions: Region[])
-onDatabaseUpdate(path: string, options?: DatabaseOptions, ...regions: Region[])
-onDatabaseWrite(path: string, options?: DatabaseOptions, ...regions: Region[])
+onStorageObjectArchive(options?: StorageOptions, ...regions: Region[])
+onDatabaseDelete(options?: StorageOptions, ...regions: Region[])
+onDatabaseUpdate(options?: StorageOptions, ...regions: Region[])
+onDatabaseWrite(options?: StorageOptions, ...regions: Region[])
 ```
 
-These decorators specify that a function should [handle events in Firebase Realtime Database](https://firebase.google.com/docs/functions/database-events).
+These decorators specify that a function should [handle uploading, updating, or deleting of files and folders in Cloud Storage.](https://firebase.google.com/docs/functions/gcp-storage-events).
 
 #### parameters
-- **path**  
-This is a `string` parameter that represents the path to the document that is being listened to.
-
 - **options**  
-This is an optional `DatabaseOptions` parameter for passing in extra data to the decorator.
+This is an optional `StorageOptions` parameter for passing in extra data to the decorator.
 
 ```ts
-class DatabaseOptions {
-    instance?: string; // the database instance
+class StorageOptions {
+    bucket?: string; // the storage bucket
 }
 ```
 
@@ -25,7 +22,7 @@ This is an optional list of [regions](https://firebase.google.com/docs/functions
 
 #### example
 ```ts
-import { onDatabaseCreate, onDatabaseDelete, onDatabaseUpdate, onDatabaseWrite } from 'firefuncs';
+import { onStorageObjectArchive, onDatabaseDelete, onDatabaseUpdate, onDatabaseWrite } from 'firefuncs';
 
 export class FirestoreFunctions {
     @onDatabaseCreate('/messages/{pushId}/original')
