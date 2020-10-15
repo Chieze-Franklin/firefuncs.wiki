@@ -10,7 +10,7 @@ The `onHttpsCall` decorator specifies that a function should [be callable direct
 onHttpsRequest(path: string = '/', options?: RequestOptions)
 ```
 
-The `onRequest` decorator specifies that a function should [handle an HTTP request](https://firebase.google.com/docs/functions/http-events).
+The `onHttpsRequest` decorator specifies that a function should [handle an HTTP request](https://firebase.google.com/docs/functions/http-events).
 
 #### parameters
 - **path**  
@@ -32,23 +32,22 @@ class RequestMiddleware {
 type RequestMethodType = "delete" | "get" | "options" | "post" | "put"
 ```
 
-- **regions**  
-This is an optional list of [regions](https://firebase.google.com/docs/functions/locations) where the function should be deployed to.
-
 #### example
 ```ts
-import { onRequest } from 'firefuncs';
+import { func, onHttpsRequest } from 'firefuncs';
 
 export class Records {
-    @onRequest()
+    @func()
+    @onHttpsRequest()
     public async hello(req, res) {
         res.send('Hello World!');
     }
 
-    @onRequest('/', {
+    @func()
+    @onHttpsRequest('/', {
         method: 'post',
         middleware: [InitMiddleware, AuthMiddleware]
-    }, 'europe-west1')
+    })
     public async save(req, res) {
         try {
             const db = req.firestore.db;
