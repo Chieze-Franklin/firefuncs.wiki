@@ -15,7 +15,7 @@ import { func, region, onHttpsRequest } from 'firefuncs';
 export class Records {
     @func()
     @region('europe-west1')
-    @onRequest()
+    @onHttpsRequest()
     public async hello(req, res) {
         res.send('Hello World!');
     }
