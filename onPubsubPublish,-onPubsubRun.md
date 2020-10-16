@@ -2,7 +2,7 @@
 onPubsubPublish()
 ```
 
-The `onPubsubPublish` decorator specifies that a function should run in response to a Cloud Pub/Sub message that is published.
+The `onPubsubPublish` decorator specifies that a function should run in response to a Cloud Pub/Sub message that is published. It must be used with the [@topic](https://github.com/Chieze-Franklin/firefuncs/wiki/onPubsubPublish,-onPubsubRun#topic) decorator.
 
 #### auxiliary decorators
 
