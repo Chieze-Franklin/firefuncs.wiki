@@ -35,7 +35,7 @@ export class PubSub {
 onPubsubRun()
 ```
 
-The `onPubsubRun` decorator specifies that a function should [run at specified times](https://firebase.google.com/docs/functions/schedule-functions). It must be used together with the @schedule decorator.
+The `onPubsubRun` decorator specifies that a function should [run at specified times](https://firebase.google.com/docs/functions/schedule-functions). It must be used together with the [@schedule](https://github.com/Chieze-Franklin/firefuncs/wiki/onPubsubPublish,-onPubsubRun#schedule) decorator.
 
 #### auxiliary decorators
 
@@ -57,7 +57,7 @@ This is a `string` parameter that represents when you want the function to run. 
 retryConfig(config: ScheduleRetryConfig)
 ```
 
-This decorator specifies the retry behaviour of the associated function. It must be used together with the @schedule decorator.
+This decorator specifies the retry behaviour of the associated function. It must be used together with the [@schedule](https://github.com/Chieze-Franklin/firefuncs/wiki/onPubsubPublish,-onPubsubRun#schedule) decorator.
 
 ###### parameters
 - **config**  
@@ -79,7 +79,7 @@ interface ScheduleRetryConfig {
 timeZone(timeZoneName: string)
 ```
 
-This decorator specifies the time zone to be used. It must be used together with the @schedule decorator.
+This decorator specifies the time zone to be used. It must be used together with the [@schedule](https://github.com/Chieze-Franklin/firefuncs/wiki/onPubsubPublish,-onPubsubRun#schedule) decorator.
 
 ###### parameters
 - **timeZoneName**  
