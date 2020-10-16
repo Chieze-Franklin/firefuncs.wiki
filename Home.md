@@ -1,4 +1,6 @@
->> Create [Firebase cloud functions](https://firebase.google.com/docs/functions) from functions marked with [decorators](https://www.typescriptlang.org/docs/handbook/decorators.html).
+>> Create [Firebase cloud functions](https://firebase.google.com/docs/functions) from Typescript functions marked with [decorators](https://www.typescriptlang.org/docs/handbook/decorators.html).
+
+[![NPM version](https://badge.fury.io/js/firefuncs.svg)](http://badge.fury.io/js/firefuncs)
 
 ```bash
 npm i firefuncs
@@ -76,27 +78,30 @@ Install firefuncs
 npm i firefuncs
 ```
 
-Move your functions into classes and decorate them with the appropriate decorators. In the example below, we want our functions to handle HTTP requests, so we decorate them with the `onRequest` decorator.
+Move your functions into classes and decorate them with the appropriate decorators. In the example below, we want our functions to handle HTTP requests, so we decorate them with the `onHttpsRequest` decorator.
 
 **functions/hello.functions.ts**
 ```ts
 import * as admin from 'firebase-admin';
 import * as functions from 'firebase-functions';
-import { onRequest } from 'firefuncs';
+import { func, onHttpsRequest } from 'firefuncs';
 
 export class Hello {
-    @onRequest()
+    @func()
+    @onHttpsRequest()
     public helloWorld(request, response) {
         response.send('Hello from Firebase!\n\n');
     }
-    @onRequest()
+
+    @func()
+    @onHttpsRequest()
     public initializeApp(request, response) {
         admin.initializeApp(functions.config().firebase);
     }
 }
 ```
 
-To create cloud functions, use the `getFunctions` function from firefuncs, supplying a glob pattern that matches all the files containing JavaScript functions that should be converted to Firebase cloud functions.
+To create cloud functions, use the `getFunctions` function from firefuncs, supplying a glob pattern that matches all the files containing TypeScript class methods that should be converted to Firebase cloud functions.
 
 **index.ts**
 ```ts
@@ -106,8 +111,7 @@ import { getFunctions } from 'firefuncs';
 // for JavaScript or TypeScript files
 const funcs = getFunctions(__dirname + '/functions/**/*.{js,ts}');
 
-// just writing 'exports = funcs;' won't work
-// you have to loop through the keys in 'funcs'
+// loop through the keys in 'funcs'
 // and assign their values to matching keys in 'exports'
 Object.keys(funcs).forEach(key => {
     exports[key] = funcs[key];
@@ -118,15 +122,20 @@ Now you can add more functions in the **/functions** directory and never need to
 
 ## Firefuncs decorators
 
-- [onAuthUserCreate, onAuthUserDelete](https://github.com/Chieze-Franklin/firefuncs/wiki/onAuthUserCreate,-onAuthUserDelete)
+- __func__: For a TypeScript class method to be converted to a Firebase cloud function it must have the __@func()__ decorator,
+and this decorator __must__ be the first firefuncs decorator on that method.
 
-- [onCall](https://github.com/Chieze-Franklin/firefuncs/wiki/onCall)
+- [region](https://github.com/Chieze-Franklin/firefuncs/wiki/region)
+
+- [runWith](https://github.com/Chieze-Franklin/firefuncs/wiki/runWith)
+
+- [onAuthUserCreate, onAuthUserDelete](https://github.com/Chieze-Franklin/firefuncs/wiki/onAuthUserCreate,-onAuthUserDelete)
 
 - [onDatabaseCreate, onDatabaseDelete, onDatabaseUpdate, onDatabaseWrite](https://github.com/Chieze-Franklin/firefuncs/wiki/onDatabaseCreate,-onDatabaseDelete,-onDatabaseUpdate,-onDatabaseWrite)
 
 - [onFirestoreCreate, onFirestoreDelete, onFirestoreUpdate, onFirestoreWrite](https://github.com/Chieze-Franklin/firefuncs/wiki/onFirestoreCreate,-onFirestoreDelete,-onFirestoreUpdate,-onFirestoreWrite)
 
-- [onRequest](https://github.com/Chieze-Franklin/firefuncs/wiki/onRequest)
+- [onHttpsCall, onHttpsRequest](https://github.com/Chieze-Franklin/firefuncs/wiki/onHttpsCall,-onHttpsRequest)
 
 - [onSchedule](https://github.com/Chieze-Franklin/firefuncs/wiki/onSchedule)
 
