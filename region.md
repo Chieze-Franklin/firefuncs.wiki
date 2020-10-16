@@ -2,7 +2,7 @@
 region(...regions: Region[])
 ```
 
-The `region` decorator specifies the region (or list of regions) a function should be deployed to.
+The `region` decorator is an auxiliary decorator that specifies the region (or list of regions) a function should be deployed to.
 
 #### parameters
 - **regions**  
