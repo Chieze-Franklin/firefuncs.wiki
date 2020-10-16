@@ -1,8 +1,8 @@
 ```ts
-onFirestoreCreate(path: string, ...regions: Region[])
-onFirestoreDelete(path: string, ...regions: Region[])
-onFirestoreUpdate(path: string, ...regions: Region[])
-onFirestoreWrite(path: string, ...regions: Region[])
+onFirestoreCreate(path: string)
+onFirestoreDelete(path: string)
+onFirestoreUpdate(path: string)
+onFirestoreWrite(path: string)
 ```
 
 These decorators specify that a function should [handle events in Cloud Firestore](https://firebase.google.com/docs/functions/firestore-events).
@@ -11,24 +11,26 @@ These decorators specify that a function should [handle events in Cloud Firestor
 - **path**  
 This is a `string` parameter that represents the path to the document that is being listened to.
 
-- **regions**  
-This is an optional list of [regions](https://firebase.google.com/docs/functions/locations) where the function should be deployed to.
-
 #### example
 ```ts
-import { onFirestoreCreate, onFirestoreDelete, onFirestoreUpdate, onFirestoreWrite } from 'firefuncs';
+import { func, onFirestoreCreate, onFirestoreDelete, onFirestoreUpdate, onFirestoreWrite } from 'firefuncs';
 
 export class FirestoreFunctions {
+    @func()
     @onFirestoreCreate('users/{userId}')
     public async listenForWhenUserIsCreated(snapshot, context) {
         console.log(`New data at users/${context.params.userId} is:`);
         console.log(snapshot.data());
     }
+
+    @func()
     @onFirestoreDelete('users/{userId}')
     public async listenForWhenUserIsDeleted(snapshot, context) {
         console.log(`Deleted data at users/${context.params.userId} is:`);
         console.log(snapshot.data());
     }
+
+    @func()
     @onFirestoreUpdate('users/{userId}')
     public async listenForWhenUserIsUpdated(change, context) {
         console.log(`previous data at users/${context.params.userId} is:`);
@@ -36,6 +38,8 @@ export class FirestoreFunctions {
         console.log(`New data at users/${context.params.userId} is:`);
         console.log(change.after.data());
     }
+
+    @func()
     @onFirestoreWrite('users/marie')
     public async listenForWhenUserMarieIsWritten(change, context) {
         console.log('previous data at users/marie is:');
@@ -45,6 +49,8 @@ export class FirestoreFunctions {
         console.log('New data at users/marie is:');
         console.log(change.after.exists ? change.after.data() : undefined);
     }
+
+    @func()
     @onFirestoreWrite('users/{userId}')
     public async listenForWhenUserIsWritten(change, context) {
         console.log(`previous data at users/${context.params.userId} is:`);
