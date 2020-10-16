@@ -13,7 +13,7 @@ This is a `string` parameter that represents the path to the document that is be
 
 #### auxiliary decorators
 
-###### instance
+##### instance
 
 ```ts
 instance(databaseInstance: string)
