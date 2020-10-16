@@ -2,7 +2,7 @@
 runWith(runtimeOptions: RuntimeOptions)
 ```
 
-The `runWith` decorator specifies the runtime options a function should run with.
+The `runWith` decorator is an auxiliary decorator that specifies the runtime options a function should run with.
 
 #### parameters
 - **runtimeOptions**  
