@@ -34,5 +34,3 @@ export class Records {
     }
 }
 ```
-
->> **Note:** A middleware is any class that has a method named `middleware` with the same signature as an [Express middleware](https://expressjs.com/en/guide/using-middleware.html).
