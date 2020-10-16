@@ -93,7 +93,7 @@ export class PubSub {
     @func()
     @onSchedule('every 5 minutes')
     @retryConfig({ retryCount: 5 })
-    onPubsubRun()
+    @onPubsubRun()
     public async scheduledFunction(context) {
         console.log('This will be run every 5 minutes!');
         return null;
