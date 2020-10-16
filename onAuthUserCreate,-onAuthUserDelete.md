@@ -17,6 +17,7 @@ export class AuthUserFunctions {
         console.log(user.displayName);
         // you can send a welcome email to `user.email`
     }
+
     @func()
     @onAuthUserDelete()
     public async listenForWhenUserAccountIsDeleted(user) {
